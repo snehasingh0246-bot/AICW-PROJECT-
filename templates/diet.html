@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diet Planner | AI Diet Planner</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/diet.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+<header class="diet-header">
+    <h2>AI Diet Planner</h2>
+    
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('profile') }}">My Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="diet-hero">
+
+        <p class="subtitle">PERSONALISED NUTRITION</p>
+
+        <h1>Your Personal Diet Planner</h1>
+
+        <p>
+            Discover balanced meal ideas based on your
+            food preferences, lifestyle and budget.
+        </p>
+
+    </section>
+
+
+    <!-- DIET PLANNER SECTION -->
+    <main class="diet-container">
+
+        <h2>Plan Your Daily Meals</h2>
+
+        <p>
+            Explore healthy meal suggestions for every
+            part of your day.
+        </p>
+
+        
+
+
+<!-- WEEKLY MEAL PLAN -->
+<h2>My 7-Day Diet Plan</h2>
+
+{% for day, day_plan in diet_plan['weekly_plan'].items() %}
+
+<div class="day-section">
+
+    <h2>{{ day }}</h2>
+
+    <div class="meal-grid">
+
+        <div class="meal-card">
+            <h3>Breakfast</h3>
+            <p><strong>{{ day_plan['breakfast']['name'] }}</strong></p>
+            <p>Estimated cost: ₹{{ day_plan['breakfast']['cost'] }}</p>
+        </div>
+
+        <div class="meal-card">
+            <h3>Lunch</h3>
+            <p><strong>{{ day_plan['lunch']['name'] }}</strong></p>
+            <p>Estimated cost: ₹{{ day_plan['lunch']['cost'] }}</p>
+        </div>
+
+        <div class="meal-card">
+            <h3>Evening Snacks</h3>
+            <p><strong>{{ day_plan['snacks']['name'] }}</strong></p>
+            <p>Estimated cost: ₹{{ day_plan['snacks']['cost'] }}</p>
+        </div>
+
+        <div class="meal-card">
+            <h3>Dinner</h3>
+            <p><strong>{{ day_plan['dinner']['name'] }}</strong></p>
+            <p>Estimated cost: ₹{{ day_plan['dinner']['cost'] }}</p>
+        </div>
+
+    </div>
+
+    <p>Estimated daily total:
+        <strong>₹{{ day_plan['daily_total'] }}</strong>
+    </p>
+
+</div>
+
+{% endfor %}
+
+<!-- WEEKLY BUDGET SUMMARY -->
+<div class="meal-card">
+    <h2>Weekly Budget Summary</h2>
+
+    <p>Estimated weekly food cost:
+        <strong>₹{{ diet_plan['weekly_total'] }}</strong>
+    </p>
+
+    <p>Your weekly budget:
+        <strong>₹{{ diet_plan['weekly_budget'] }}</strong>
+    </p>
+
+    {% if diet_plan['within_weekly_budget'] %}
+        <p><strong>Your weekly meal plan is within budget.</strong></p>
+    {% else %}
+        <p><strong>Your weekly meal plan exceeds your budget.</strong></p>
+    {% endif %}
+</div>
+
+<!-- PROFESSIONAL HELP AND SUPPORT -->
+<section class="meal-card">
+
+    <h2>When to Seek Professional Guidance</h2>
+
+    <p>
+        Your meal plan provides general nutrition suggestions
+        and is not a substitute for professional dietary advice.
+    </p>
+
+    <ul>
+        <li>Consult a qualified doctor or dietitian during pregnancy or after childbirth.</li>
+
+        <li>Seek professional guidance if you have a chronic medical condition or take regular medication.</li>
+
+        <li>Consult a healthcare professional if you experience persistent or unusual health symptoms.</li>
+
+        <li>Seek qualified support for eating-related concerns or a history of eating disorders.</li>
+
+        <li>For serious food allergies, consult a qualified professional and carefully verify all ingredients.</li>
+    </ul>
+
+    <p>
+        Your health and safety should always come first.
+    </p>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="diet-footer">
+        <p>AI Diet Planner | Supporting Healthy Living</p>
+    </footer>
+
+</body>
+</html>

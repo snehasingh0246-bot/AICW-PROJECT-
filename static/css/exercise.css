@@ -1,0 +1,212 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F4F7EF;
+    color: #315C49;
+    line-height: 1.6;
+}
+
+
+/* NAVIGATION */
+
+.exercise-header {
+    background-color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exercise-header h2 {
+    color: #315C49;
+}
+
+.exercise-header nav a {
+    text-decoration: none;
+    color: #315C49;
+    margin-left: 20px;
+}
+
+
+/* HERO SECTION */
+
+.exercise-hero {
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #EEF4E9;
+}
+
+.subtitle {
+    letter-spacing: 2px;
+    color: #77977C;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.exercise-hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.exercise-hero p {
+    color: #60766A;
+}
+
+
+/* MAIN CONTAINER */
+
+.exercise-container {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.exercise-container > h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+
+/* EXERCISE GRID */
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.exercise-card {
+    background-color: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.exercise-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.exercise-card h3 {
+    margin-bottom: 12px;
+}
+
+.exercise-card p {
+    color: #60766A;
+    margin-bottom: 15px;
+}
+
+.exercise-card span {
+    display: inline-block;
+    background-color: #EEF4E9;
+    color: #527B61;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+
+/* DAILY ACTIVITY */
+
+.activity-section {
+    margin-top: 60px;
+}
+
+.activity-section h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.activity-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.activity-box h3 {
+    margin-bottom: 20px;
+}
+
+.duration-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.duration-options div {
+    background-color: #EEF4E9;
+    padding: 18px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+
+/* SAFETY NOTE */
+
+.safety-note {
+    background-color: #E8F0E5;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 35px;
+    text-align: left;
+}
+
+.safety-note h3 {
+    margin-bottom: 10px;
+}
+
+.safety-note p {
+    color: #60766A;
+    font-size: 14px;
+}
+
+
+/* FOOTER */
+
+.exercise-footer {
+    background-color: #315C49;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .exercise-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .exercise-header nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .exercise-hero h1 {
+        font-size: 27px;
+    }
+
+    .exercise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .duration-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-section h2 {
+        font-size: 23px;
+    }
+}

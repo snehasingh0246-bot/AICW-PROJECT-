@@ -1,0 +1,133 @@
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F4F7EF;
+    color: #315C49;
+    line-height: 1.6;
+}
+
+
+/* NAVIGATION BAR */
+
+.diet-header {
+    background-color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diet-header h2 {
+    color: #315C49;
+}
+
+.diet-header nav a {
+    text-decoration: none;
+    color: #315C49;
+    margin-left: 20px;
+}
+
+
+/* HERO SECTION */
+
+.diet-hero {
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #EEF4E9;
+}
+
+.subtitle {
+    letter-spacing: 2px;
+    color: #77977C;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.diet-hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.diet-hero p {
+    color: #60766A;
+}
+
+
+/* MAIN CONTAINER */
+
+.diet-container {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.diet-container h2 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+
+/* MEAL CARDS */
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.meal-card {
+    background-color: white;
+    padding: 35px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.meal-card h3 {
+    margin-bottom: 12px;
+    color: #315C49;
+}
+
+.meal-card p {
+    color: #60766A;
+}
+
+
+/* FOOTER */
+
+.diet-footer {
+    background-color: #315C49;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .diet-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .diet-header nav a {
+        margin: 0 8px;
+    }
+
+    .diet-hero h1 {
+        font-size: 27px;
+    }
+
+    .meal-grid {
+        grid-template-columns: 1fr;
+    }
+}

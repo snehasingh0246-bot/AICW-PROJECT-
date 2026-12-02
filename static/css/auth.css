@@ -1,0 +1,182 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F4F7EF;
+    color: #315C49;
+}
+
+
+/* PAGE CONTAINER */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+
+/* FORM CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(49, 92, 73, 0.10);
+}
+
+
+/* BRAND NAME */
+
+.brand {
+    display: block;
+    text-align: center;
+    color: #315C49;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+
+/* HEADING */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    font-size: 14px;
+    color: #718174;
+    line-height: 1.6;
+}
+
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DCE6D9;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background-color: #FAFCF9;
+}
+
+.form-group input:focus {
+    border-color: #6F9B75;
+    box-shadow: 0 0 0 3px rgba(111, 155, 117, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #A2ACA3;
+}
+
+
+/* FORGOT PASSWORD */
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 22px;
+}
+
+.forgot-password a {
+    color: #6C9270;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* MAIN BUTTON */
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background-color: #315C49;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-button:hover {
+    background-color: #527B61;
+}
+
+
+/* SWITCH LOGIN / REGISTER */
+
+.auth-switch {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    color: #718174;
+}
+
+.auth-switch a {
+    color: #315C49;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* BACK TO HOME */
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #6C9270;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+}

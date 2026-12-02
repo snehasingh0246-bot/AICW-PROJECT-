@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Diet Planner | Women's Wellness</title>
+
+    <!-- Connecting CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+   
+<!-- NAVIGATION BAR -->
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            AI Diet Planner
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+            {% if session.get('user_id') %}
+                <li><a href="{{ url_for('profile') }}">My Profile</a></li>
+                <li><a href="{{ url_for('chatbot') }}">Wellness Assistant</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('register') }}">Register</a></li>
+            {% endif %}
+        </ul>
+
+        {% if not session.get('user_id') %}
+            <a href="{{ url_for('register') }}" class="nav-button">
+                Get Started
+            </a>
+        {% endif %}
+
+    </nav>
+</header>
+
+
+    <!-- HOME / HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="small-heading">
+                YOUR PERSONAL WELLNESS COMPANION
+            </p>
+
+            <h1>
+                Eat Better. <br>
+                Feel Better. <br>
+                Live Healthier.
+            </h1>
+
+            <p class="hero-description">
+                Your everyday companion for balanced nutrition,
+                personalised meal ideas and simple fitness routines.
+                Make healthy living easier, one step at a time.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="primary-button">
+                Explore Features →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900"
+                alt="Healthy balanced meal with vegetables and fruits">
+        </div>
+
+    </section>
+
+    <!-- WELLNESS DISCLAIMER SECTION -->
+<section class="wellness-disclaimer">
+
+    <h2>Important Wellness Information</h2>
+
+    <p>
+        This platform provides general nutrition and fitness
+        information for educational and wellness purposes only.
+        It does not provide medical diagnosis, treatment or
+        personalised medical advice.
+    </p>
+
+    <p>
+        For medical conditions, pregnancy, allergies or other
+        health concerns, consult a qualified healthcare
+        professional or registered dietitian before following
+        any diet or exercise recommendations.
+    </p>
+
+</section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+            <p>WHAT WE OFFER</p>
+            <h2>Your Wellness, Simplified</h2>
+            <span>
+                Everything you need to make healthier everyday choices.
+            </span>
+        </div>
+
+        
+<div class="feature-container">
+
+    <!-- PERSONALIZED DIET PLANNER -->
+    <a href="{{ url_for('diet') }}"
+       class="feature-card"
+       style="display: block; text-decoration: none; color: inherit;">
+
+        <div class="feature-icon">🥗</div>
+
+        <h3>Personalised Diet Plans</h3>
+
+        <p>
+            Get flexible meal suggestions based on your
+            food preferences, schedule and budget.
+        </p>
+
+    </a>
+
+
+    <!-- EXERCISE PLANNER -->
+    <a href="{{ url_for('exercise') }}"
+       class="feature-card"
+       style="display: block; text-decoration: none; color: inherit;">
+
+        <div class="feature-icon">🏃‍♀️</div>
+
+        <h3>Exercise Planner</h3>
+
+        <p>
+            Explore simple beginner-friendly activities
+            that fit into your daily routine.
+        </p>
+
+    </a>
+
+
+    <!-- WELLNESS CHATBOT -->
+    <a href="{{ url_for('chatbot') }}"
+       class="feature-card"
+       style="display: block; text-decoration: none; color: inherit;">
+
+        <div class="feature-icon">💬</div>
+
+        <h3>Wellness Chatbot</h3>
+
+        <p>
+            Ask general nutrition and wellness questions
+            and explore easy-to-understand guidance.
+        </p>
+
+    </a>
+
+</div>
+
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <p class="small-heading">ABOUT OUR PROJECT</p>
+
+            <h2>Healthy Living Should Fit Your Life.</h2>
+
+            <p>
+                We aim to make everyday nutrition and physical
+                activity guidance easier to understand and follow.
+                Our platform focuses on practical food choices,
+                flexible routines and accessible wellness education
+                for adult women.
+            </p>
+
+            <a href="#features" class="secondary-button">
+                Discover More →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT / FOOTER SECTION -->
+    <footer id="contact">
+
+        <h2>AI Diet Planner</h2>
+
+        <p>
+            Supporting healthier choices through accessible
+            nutrition and wellness guidance.
+        </p>
+
+        <p class="disclaimer">
+            Disclaimer: This application provides general wellness
+            information and does not replace professional medical
+            advice or treatment.
+        </p>
+
+        <p class="copyright">
+            © 2026 AI Diet Planner. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

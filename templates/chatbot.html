@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wellness Assistant | AI Diet Planner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8f6;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #285f50;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .chat-container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .chat-container h1 {
+            color: #285f50;
+        }
+
+        .chat-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .chat-response {
+            background: #f0f7f5;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 95%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #4b9b83;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #285f50;
+        }
+
+        .safety-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff8e8;
+            border-left: 4px solid #d6a444;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>AI Diet Planner</h2>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('diet') }}">Diet Planner</a>
+            <a href="{{ url_for('exercise') }}">Exercise Planner</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="chat-container">
+
+        <h1>Your Wellness Assistant</h1>
+
+        <p class="chat-description">
+            Ask questions about balanced nutrition, healthy eating,
+            hydration, affordable foods and simple physical activities.
+        </p>
+
+        <form method="POST" action="{{ url_for('chatbot') }}">
+
+            <label for="message">
+                <strong>Enter your question:</strong>
+            </label>
+
+            <input
+                type="text"
+                id="message"
+                name="message"
+                placeholder="Example: What is a balanced diet?"
+                value="{{ user_message }}"
+                required
+            >
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+        {% if response %}
+        <div class="chat-response">
+
+            <h3>Wellness Assistant Response</h3>
+
+            <p>{{ response }}</p>
+
+        </div>
+        {% endif %}
+
+        <div class="safety-note">
+
+            <strong>Important Reminder:</strong>
+
+            <p>
+                This assistant provides general wellness information
+                only. It does not offer medical diagnosis or treatment.
+                Consult a qualified healthcare professional for
+                personal medical concerns.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>AI Diet Planner | Supporting Healthy Living</p>
+    </footer>
+
+</body>
+</html>
